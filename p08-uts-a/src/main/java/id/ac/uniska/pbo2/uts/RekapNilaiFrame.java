@@ -199,6 +199,7 @@ public class RekapNilaiFrame extends javax.swing.JFrame {
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.weightx = 0.15;
+        gridBagConstraints.insets = new java.awt.Insets(2, 0, 2, 0);
         formPanel.add(tugasField, gridBagConstraints);
 
         utsLabel.setLabelFor(utsField);
@@ -256,12 +257,21 @@ public class RekapNilaiFrame extends javax.swing.JFrame {
 
         tombolPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 0));
 
+        simpanButton.setForeground(new java.awt.Color(51, 51, 0));
         simpanButton.setText("Simpan");
-        simpanButton.addActionListener(this::simpanButtonActionPerformed);
+        simpanButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                simpanButtonActionPerformed(evt);
+            }
+        });
         tombolPanel.add(simpanButton);
 
         bersihkanButton.setText("Bersihkan");
-        bersihkanButton.addActionListener(this::bersihkanButtonActionPerformed);
+        bersihkanButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                bersihkanButtonActionPerformed(evt);
+            }
+        });
         tombolPanel.add(bersihkanButton);
 
         toolbarPanel.add(tombolPanel, java.awt.BorderLayout.WEST);
@@ -288,7 +298,7 @@ public class RekapNilaiFrame extends javax.swing.JFrame {
 
         getContentPane().add(tabelPanel, java.awt.BorderLayout.CENTER);
 
-        ringkasanLabel.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12));
+        ringkasanLabel.setBorder(javax.swing.BorderFactory.createEmptyBorder(6, 12, 12, 12));
         ringkasanLabel.setText("Jumlah mahasiswa: 0, rata-rata nilai akhir: 0,00");
         getContentPane().add(ringkasanLabel, java.awt.BorderLayout.SOUTH);
 

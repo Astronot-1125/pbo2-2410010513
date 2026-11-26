@@ -22,7 +22,8 @@ public class NilaiMahasiswa {
         this.uts = uts;
         this.uas = uas;
     }
-
+    
+    //Method Pengambil Data (Getter)
     public String getNpm() {
         return npm;
     }
